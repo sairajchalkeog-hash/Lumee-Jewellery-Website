@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bracelets Collection - Lumee</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@700&display=swap');
+:root {
+--font-serif: 'Playfair Display', serif;
+--font-sans: 'Inter', sans-serif;
+--color-gold: #c0a062;
+--color-dark: #1a1a2e;
+--color-light: #fdfdfd;
+--color-text: #333;
+--color-success: #1abc9c;
+--color-success-dark: #16a085;
+--shadow-light: 0 4px 15px rgba(0, 0, 0, 0.05);
+--shadow-heavy: 0 8px 30px rgba(0, 0, 0, 0.12);
+--transition-fast: 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+html {
+scroll-behavior: smooth;
+}
+body {
+font-family: var(--font-sans);
+background-color: var(--color-light);
+color: var(--color-text);
+line-height: 1.7;
+animation: fadeIn 1s ease-in-out;
+overflow-x: hidden;
+}
+img {
+max-width: 100%;
+display: block;
+}
+a {
+text-decoration: none;
+color: inherit;
+}
+ul {
+list-style: none;
+}
+@keyframes fadeIn {
+from { opacity: 0; }
+to { opacity: 1; }
+}
+@keyframes slideInDown {
+from { opacity: 0; transform: translateY(-30px); }
+to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideInUp {
+from { opacity: 0; transform: translateY(30px); }
+to { opacity: 1; transform: translateY(0); }
+}
+header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 1.5rem 5%;
+background: rgba(255, 255, 255, 0.85);
+backdrop-filter: blur(10px);
+position: sticky;
+top: 0;
+z-index: 100;
+box-shadow: var(--shadow-light);
+animation: slideInDown 0.8s ease-out;
+}
+.logo {
+font-family: var(--font-serif);
+font-size: 2.2rem;
+font-weight: 700;
+color: var(--color-dark);
+transition: transform 0.3s ease, color 0.3s ease;
+}
+.logo:hover {
+transform: scale(1.05);
+color: var(--color-gold);
+}
+header nav ul {
+display: flex;
+}
+header nav ul li {
+margin-left: 2.5rem;
+}
+header nav ul li a {
+font-size: 1rem;
+font-weight: 600;
+color: var(--color-text);
+position: relative;
+padding-bottom: 5px;
+transition: color var(--transition-fast);
+}
+header nav ul li a::after {
+content: '';
+position: absolute;
+bottom: 0;
+left: 0;
+width: 100%;
+height: 2px;
+background-color: var(--color-gold);
+transform: scaleX(0);
+transform-origin: center;
+transition: transform var(--transition-fast);
+}
+header nav ul li a:hover {
+color: var(--color-gold);
+}
+header nav ul li a:hover::after {
+transform: scaleX(1);
+}
+.product-showcase {
+padding: 4rem 5%;
+text-align: center;
+}
+.product-showcase h2 {
+font-family: var(--font-serif);
+font-size: 2.8rem;
+color: var(--color-dark);
+margin-bottom: 3.5rem;
+animation: slideInUp 1s ease-out backwards;
+position: relative;
+display: inline-block;
+}
+.product-showcase h2::after {
+content: "";
+width: 80px;
+height: 3px;
+background: var(--color-gold);
+opacity: 0.3;
+display: block;
+margin: 15px auto 0;
+border-radius: 2px;
+}
+footer {
+text-align: center;
+padding: 3.5rem 2rem;
+background-color: var(--color-dark);
+color: rgba(255, 255, 255, 0.6);
+margin-top: 5rem;
+font-size: 0.9rem;
+line-height: 1.8;
+}
+footer p {
+transition: color 0.3s ease;
+}
+footer p:hover {
+color: #fff;
+}
+.product-grid-detailed {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+gap: 2.5rem;
+}
+.product-card-detailed {
+background: #ffffff;
+border-radius: 12px;
+box-shadow: var(--shadow-light);
+overflow: hidden;
+text-align: left;
+transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+opacity: 0;
+animation: slideInUp 1s ease-out forwards;
+}
+.product-card-detailed:nth-child(1) { animation-delay: 0.2s; }
+.product-card-detailed:nth-child(2) { animation-delay: 0.4s; }
+.product-card-detailed:nth-child(3) { animation-delay: 0.6s; }
+.product-card-detailed:nth-child(4) { animation-delay: 0.8s; }
+.product-card-detailed:nth-child(5) { animation-delay: 1.0s; }
+.product-card-detailed:nth-child(6) { animation-delay: 1.2s; }
+.product-card-detailed:hover {
+transform: translateY(-12px);
+box-shadow: var(--shadow-heavy);
+}
+.product-card-detailed img {
+width: 100%;
+height: 300px;
+object-fit: cover;
+display: block;
+transition: transform 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+.product-card-detailed:hover img {
+transform: scale(1.05);
+}
+.product-details {
+padding: 1.5rem;
+}
+.product-details h3 {
+font-family: var(--font-serif);
+font-size: 1.6rem;
+color: var(--color-dark);
+margin-bottom: 8px;
+}
+.rating-stars {
+font-size: 1.1rem;
+color: var(--color-gold);
+margin-bottom: 12px;
+}
+.price {
+font-size: 1.5rem;
+font-weight: 600;
+color: var(--color-gold);
+margin-bottom: 1.2rem;
+}
+.buy-now-btn {
+display: block;
+width: 100%;
+padding: 12px;
+font-size: 1rem;
+font-weight: 600;
+color: #fff;
+background: var(--color-dark);
+border: none;
+border-radius: 6px;
+cursor: pointer;
+text-align: center;
+transition: background 0.3s ease, transform 0.3s ease;
+}
+.buy-now-btn:hover {
+background: var(--color-gold);
+transform: scale(1.03);
+}
+.modal-overlay {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: rgba(0, 0, 0, 0.7);
+backdrop-filter: blur(5px);
+display: none;
+justify-content: center;
+align-items: center;
+z-index: 2000;
+animation: fadeIn 0.3s ease;
+}
+.modal-content {
+background: #fff;
+padding: 2.5rem;
+border-radius: 10px;
+width: 90%;
+max-width: 420px;
+position: relative;
+animation: slideInUp 0.4s ease-out;
+box-shadow: var(--shadow-heavy);
+}
+.close-modal {
+position: absolute;
+top: 10px;
+right: 15px;
+font-size: 2.2rem;
+font-weight: bold;
+color: #aaa;
+cursor: pointer;
+transition: color 0.3s ease, transform 0.3s ease;
+}
+.close-modal:hover {
+color: var(--color-dark);
+transform: scale(1.1);
+}
+.modal-content h2 {
+font-family: var(--font-serif);
+color: var(--color-gold);
+text-align: center;
+margin-bottom: 2rem;
+font-size: 1.8rem;
+}
+.modal-content .summary-item {
+display: flex;
+justify-content: space-between;
+font-size: 1.1rem;
+margin-bottom: 12px;
+padding-bottom: 12px;
+border-bottom: 1px solid #eee;
+}
+.summary-item span:first-child {
+color: #555;
+font-weight: 400;
+}
+.summary-item span:last-child {
+font-weight: 600;
+color: var(--color-text);
+}
+#modal-total-price {
+margin-top: 15px;
+font-size: 1.4rem;
+font-weight: 700;
+color: var(--color-dark);
+}
+#modal-total-price span:last-child {
+color: var(--color-gold);
+}
+.pay-btn {
+display: block;
+width: 100%;
+padding: 14px;
+margin-top: 25px;
+font-size: 1.1rem;
+font-weight: 600;
+color: #fff;
+background: var(--color-success);
+border: none;
+border-radius: 6px;
+cursor: pointer;
+transition: background 0.3s ease, transform 0.3s ease;
+}
+.pay-btn:hover {
+background: var(--color-success-dark);
+transform: scale(1.02);
+}
+@media (max-width: 768px) {
+header {
+flex-direction: column;
+gap: 1rem;
+padding: 1rem;
+}
+header nav ul {
+justify-content: center;
+flex-wrap: wrap;
+gap: 0.5rem 1rem;
+}
+header nav ul li {
+margin-left: 0.5rem;
+}
+.product-showcase h2 {
+font-size: 2.2rem;
+}
+.modal-content {
+padding: 2rem 1.5rem;
+width: 95%;
+}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">Lumee</div>
+<nav>
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="index.html#about">About Us</a></li>
+<li><a href="index.html#products">Shop</a></li>
+</ul>
+</nav>
+</header>
+<main>
+<section class="product-showcase">
+<h2>Bracelets Collection</h2>
+<div class="product-grid-detailed">
+<div class="product-card-detailed">
+<img src="img3.jpg" alt="Layered Set Necklace">
+<div class="product-details">
+<h3>Four Flower</h3>
+<div class="rating-stars">&#9733; &#9733; &#9733; &#9734; &#9734;</div>
+<div class="price">₹999</div>
+<button class="buy-now-btn" data-name="Four Flower" data-price="999">
+Buy Now
+</button>
+</div>
+</div>
+<div class="product-card-detailed">
+<img src="img20.jpg" alt="Luxe Pendant Necklace">
+<div class="product-details">
+<h3>Lumee Stack</h3>
+<div class="rating-stars">&#9733; &#9733; &#9733; &#9733; &#9733;</div>
+<div class="price">₹1,199</div>
+<button class="buy-now-btn" data-name="Lumee Stack" data-price="1199">
+Buy Now
+</button>
+</div>
+</div>
+<div class="product-card-detailed">
+<img src="img21.jpg" alt="Classic Solitaire Necklace">
+<div class="product-details">
+<h3>Set of 5</h3>
+<div class="rating-stars">&#9733; &#9733; &#9733; &#9733; &#9734;</div>
+<div class="price">₹1,299</div>
+<button class="buy-now-btn" data-name="Set of 5" data-price="1299">
+Buy Now
+</button>
+<big>Most Sold</big>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<p>&copy; 2025 Lumee. All rights reserved.</p>
+<p>Contact Us on Lumeeorder@gmail.com</p>
+<p>Contact No 9876543210</p>
+</footer>
+<div id="payment-modal" class="modal-overlay">
+<div class="modal-content">
+<span class="close-modal">&times;</span>
+<h2>Confirm Your Purchase</h2>
+<div class="summary-item" id="modal-product-name">
+<span>Product:</span>
+<span>...</span>
+</div>
+<div class="summary-item" id="modal-base-price">
+<span>Base Price:</span>
+<span>...</span>
+</div>
+<div class.summary-item" id="modal-gst">
+<span>GST (18%):</span>
+<span>...</span>
+</div>
+<div class="summary-item" id="modal-total-price">
+<span>Total Amount:</span>
+<span>...</span>
+</div>
+<button id="proceed-to-payment-btn" class="pay-btn">Proceed to Payment</button>
+</div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+const buyButtons = document.querySelectorAll('.buy-now-btn');
+const modal = document.getElementById('payment-modal');
+const closeModalBtn = document.querySelector('.close-modal');
+const modalProductName = document.querySelector('#modal-product-name span:last-child');
+const modalBasePrice = document.querySelector('#modal-base-price span:last-child');
+const modalGst = document.querySelector('#modal-gst span:last-child');
+const modalTotalPrice = document.querySelector('#modal-total-price span:last-child');
+buyButtons.forEach(button => {
+button.addEventListener('click', () => {
+const name = button.dataset.name;
+const price = parseFloat(button.dataset.price);
+const basePrice = price;
+const gst = basePrice * 0.18;
+const total = basePrice + gst;
+modalProductName.innerText = name;
+modalBasePrice.innerText = `₹${basePrice.toFixed(2)}`;
+modalGst.innerText = `₹${gst.toFixed(2)}`;
+modalTotalPrice.innerText = `₹${total.toFixed(2)}`;
+modal.style.display = 'flex';
+});
+});
+const closeModal = () => {
+modal.style.display = 'none';
+};
+closeModalBtn.addEventListener('click', closeModal);
+modal.addEventListener('click', (event) => {
+if (event.target === modal) {
+closeModal();
+}
+});
+const proceedBtn = document.getElementById('proceed-to-payment-btn');
+proceedBtn.addEventListener('click', () => {
+const totalText = modalTotalPrice.innerText;
+const amount = totalText.replace('₹', '');
+window.location.href = `payment.html?total=${amount}`;
+});
+});
+</script>
+</body>
+</html>

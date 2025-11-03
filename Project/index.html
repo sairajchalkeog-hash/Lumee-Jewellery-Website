@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumee - Exquisite Jewellery</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@700&display=swap');
+:root {
+--font-serif: 'Playfair Display', serif;
+--font-sans: 'Inter', sans-serif;
+--color-gold: #c0a062;
+--color-dark: #1a1a2e;
+--color-light: #fdfdfd;
+--color-text: #333;
+--shadow-light: 0 4px 15px rgba(0, 0, 0, 0.05);
+--shadow-heavy: 0 8px 30px rgba(0, 0, 0, 0.12);
+--transition-fast: 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+html {
+scroll-behavior: smooth;
+}
+body {
+font-family: var(--font-sans);
+background-color: var(--color-light);
+color: var(--color-text);
+line-height: 1.7;
+animation: fadeIn 1s ease-in-out;
+overflow-x: hidden;
+}
+img {
+max-width: 100%;
+display: block;
+}
+a {
+text-decoration: none;
+color: inherit;
+}
+ul {
+list-style: none;
+}
+@keyframes fadeIn {
+from { opacity: 0; }
+to { opacity: 1; }
+}
+@keyframes slideInDown {
+from { opacity: 0; transform: translateY(-30px); }
+to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideInUp {
+from { opacity: 0; transform: translateY(30px); }
+to { opacity: 1; transform: translateY(0); }
+}
+@keyframes subtleGlow {
+0%, 100% { box-shadow: 0 0 25px rgba(192, 160, 98, 0.2); }
+50% { box-shadow: 0 0 40px rgba(192, 160, 98, 0.45); }
+}
+header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 1.5rem 5%;
+background: rgba(255, 255, 255, 0.85);
+backdrop-filter: blur(10px);
+position: sticky;
+top: 0;
+z-index: 100;
+box-shadow: var(--shadow-light);
+animation: slideInDown 0.8s ease-out;
+}
+.logo {
+font-family: var(--font-serif);
+font-size: 2.2rem;
+font-weight: 700;
+color: var(--color-dark);
+transition: transform 0.3s ease, color 0.3s ease;
+}
+.logo:hover {
+transform: scale(1.05);
+color: var(--color-gold);
+}
+header nav ul {
+display: flex;
+}
+header nav ul li {
+margin-left: 2.5rem;
+}
+header nav ul li a {
+font-size: 1rem;
+font-weight: 600;
+color: var(--color-text);
+position: relative;
+padding-bottom: 5px;
+transition: color var(--transition-fast);
+}
+header nav ul li a::after {
+content: '';
+position: absolute;
+bottom: 0;
+left: 0;
+width: 100%;
+height: 2px;
+background-color: var(--color-gold);
+transform: scaleX(0);
+transform-origin: center;
+transition: transform var(--transition-fast);
+}
+header nav ul li a:hover {
+color: var(--color-gold);
+}
+header nav ul li a:hover::after {
+transform: scaleX(1);
+}
+.hero {
+display: flex;
+justify-content: center;
+align-items: center;
+gap: 2rem;
+padding: 4rem 5%;
+min-height: 85vh;
+background-color: var(--color-dark);
+color: var(--color-light);
+overflow: hidden;
+position: relative;
+}
+.hero::before {
+content: '';
+position: absolute;
+top: 0; left: 0; right: 0; bottom: 0;
+background: radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.05) 0%, transparent 40%),
+radial-gradient(circle at 80% 70%, rgba(192, 160, 98, 0.05) 0%, transparent 40%);
+opacity: 0.5;
+}
+.hero-text {
+flex-basis: 50%;
+z-index: 1;
+animation: slideInUp 1s ease-out 0.2s backwards;
+}
+.hero h1 {
+font-family: var(--font-serif);
+font-size: clamp(2.5rem, 6vw, 4.5rem);
+line-height: 1.1;
+margin-bottom: 0.5rem;
+color: #fff;
+text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+.hero-text h1:nth-of-type(2) {
+color: var(--color-gold);
+animation: slideInUp 1s ease-out 0.4s backwards;
+}
+.hero-image {
+flex-basis: 40%;
+max-width: 350px;
+z-index: 1;
+animation: slideInUp 1s ease-out 0.6s backwards;
+}
+.hero-image img {
+width: 100%;
+height: 350px;
+object-fit: cover;
+border-radius: 50%;
+border: 8px solid rgba(255, 255, 255, 0.1);
+box-shadow: 0 0 40px rgba(192, 160, 98, 0.2);
+animation: subtleGlow 4s infinite alternate ease-in-out;
+transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.hero-image img:hover {
+transform: scale(1.05);
+box-shadow: 0 0 50px rgba(192, 160, 98, 0.5);
+}
+.about-us {
+max-width: 900px;
+margin: 5rem auto;
+padding: 4rem;
+background: #ffffff;
+border-radius: 12px;
+box-shadow: var(--shadow-light);
+text-align: center;
+animation: slideInUp 1s ease-out 0.8s backwards;
+transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+.about-us:hover {
+transform: translateY(-10px);
+box-shadow: var(--shadow-heavy);
+}
+.about-us h2 {
+font-family: var(--font-serif);
+font-size: 2.8rem;
+color: var(--color-gold);
+margin-bottom: 2.5rem;
+position: relative;
+display: inline-block;
+}
+.about-us h2::after {
+content: '';
+position: absolute;
+bottom: -10px;
+left: 50%;
+transform: translateX(-50%);
+width: 60%;
+height: 3px;
+background: var(--color-gold);
+opacity: 0.3;
+}
+.about-us p {
+font-size: 1.1rem;
+color: #555;
+line-height: 1.8;
+max-width: 700px;
+margin: 0 auto;
+}
+.product-showcase {
+padding: 4rem 5%;
+text-align: center;
+}
+.product-showcase h2 {
+font-family: var(--font-serif);
+font-size: 2.8rem;
+color: var(--color-dark);
+margin-bottom: 3.5rem;
+animation: slideInUp 1s ease-out 1s backwards;
+}
+.product-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+gap: 2.5rem;
+}
+.product-card {
+background: #ffffff;
+border-radius: 12px;
+box-shadow: var(--shadow-light);
+overflow: hidden;
+transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+animation: slideInUp 1s ease-out backwards;
+}
+.product-card:nth-child(1) { animation-delay: 1.2s; }
+.product-card:nth-child(2) { animation-delay: 1.4s; }
+.product-card:nth-child(3) { animation-delay: 1.6s; }
+.product-card:hover {
+transform: translateY(-15px);
+box-shadow: var(--shadow-heavy);
+}
+.product-card a {
+display: block;
+}
+.product-card .image-wrapper {
+overflow: hidden; /* Key for image zoom effect */
+}
+.product-card img {
+width: 100%;
+height: 320px;
+object-fit: cover;
+transition: transform 0.5s cubic-bezier(0.165, 0.84, 0.44, 1), filter 0.3s ease;
+filter: brightness(0.95) saturate(0.9);
+}
+.product-card:hover img {
+transform: scale(1.1);
+filter: brightness(1) saturate(1.1);
+}
+.product-card h3 {
+font-family: var(--font-serif);
+font-size: 1.9rem;
+color: var(--color-dark);
+padding: 1.8rem 1.5rem;
+transition: color var(--transition-fast);
+}
+.product-card:hover h3 {
+color: var(--color-gold);
+}
+footer {
+text-align: center;
+padding: 3.5rem 2rem;
+background-color: var(--color-dark);
+color: rgba(255, 255, 255, 0.6);
+margin-top: 5rem;
+font-size: 0.9rem;
+line-height: 1.8;
+}
+footer p {
+transition: color 0.3s ease;
+}
+footer p:hover {
+color: #fff;
+}
+@media (max-width: 768px) {
+header {
+flex-direction: column;
+gap: 1rem;
+padding: 1rem;
+}
+header nav ul {
+justify-content: center;
+flex-wrap: wrap;
+gap: 0.5rem 1rem;
+}
+header nav ul li {
+margin-left: 0.5rem;
+}
+.hero {
+flex-direction: column;
+text-align: center;
+min-height: auto;
+padding: 4rem 2rem;
+}
+.hero-text {
+order: 2;
+}
+.hero-image {
+order: 1;
+margin-bottom: 2rem;
+max-width: 250px;
+}
+.hero-image img {
+width: 250px;
+height: 250px;
+}
+.about-us {
+margin: 3rem 1rem;
+padding: 2.5rem;
+}
+.about-us h2, .product-showcase h2 {
+font-size: 2.2rem;
+}
+.product-grid {
+grid-template-columns: 1fr;
+gap: 2rem;
+}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">Lumee</div>
+<nav>
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="#about">About Us</a></li>
+<li><a href="#products">Shop</a></li>
+</ul>
+</nav>
+</header>
+<main>
+<section class="hero">
+<div class="hero-image">
+<img src="img5.jpg" alt="Lumee Brand Logo">
+</div>
+<div class="hero-text">
+<h1>Shine Modern.</h1>
+<h1>Wear Confidence.</h1>
+</div>
+</section>
+<section id="about" class="about-us">
+<h2>About Lumee</h2>
+<p>
+Welcome to Lumee — where modern minimalism seamlessly blends with real-life wearability. We craft demi-fine jewellery designed to look luxurious, feel effortlessly comfortable, and withstand your busiest days.
+Each piece is created using 9-grade surgical stainless steel and finished with premium layers of rhodium, 18k gold vermeil, or 18k gold-tone plating — ensuring long-lasting shine without the need for constant care.
+Whether you’re heading to the office or enjoying your downtime, our jewellery transitions effortlessly from subtle to statement.
+At Lumee, we believe in creating pieces that work as hard as you do — waterproof, skin-safe, and ready to elevate your everyday style.
+Think of us as the understated expression of confidence in your daily look.
+</p>
+</section>
+<section id="products" class="product-showcase">
+<h2>Our Collections</h2>
+<div class="product-grid">
+<div class="product-card">
+<a href="necklace.html">
+<div class="image-wrapper">
+<img src="img1.jpg" alt="A beautiful necklace">
+</div>
+<h3>Necklaces</h3>
+</a>
+</div>
+<div class="product-card">
+<a href="earring.html">
+<div class="image-wrapper">
+<img src="img2.jpg" alt="A pair of elegant earrings">
+</div>
+<h3>Earrings</h3>
+</a>
+</div>
+<div class="product-card">
+<a href="bracelet.html">
+<div class="image-wrapper">
+<img src="img3.jpg" alt="A sparkling bracelet">
+</div>
+<h3>Bracelets</h3>
+</a>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<p>&copy; 2025 Lumee. All rights reserved.</p>
+<p>Contact Us on Lumeeorder@gmail.com</p>
+<p>Contact No 9876543210</p>
+</footer>
+</body>
+</html>
